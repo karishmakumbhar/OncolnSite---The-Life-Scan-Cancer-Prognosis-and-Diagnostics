@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cancer Information</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-Gtvfutns1ch5PSQ9X3JpQxvZ5WohK1xR3OJSlsJ1PZPbqakS6qXvlh9Ct4h1zJE6" crossorigin="anonymous">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+
+  <style>
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+   
+    h1 {
+      text-align: center;
+      color: black;
+      padding: 20px 0;
+      font-size: 2rem;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    .container1 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      width: 300px;
+      height: 200px;
+      perspective: 1000px;
+      cursor: pointer;
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .flip-card.expanded {
+      width: 90%;
+      height: 400px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: left;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 20px;
+      box-sizing: border-box;
+      background-color: #fff;
+    }
+
+    .flip-card-front {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-card-front h2 {
+      margin-bottom: 10px;
+      color: red;
+    }
+
+    .flip-card-front p {
+      color: #333;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    .flip-card-back h3 {
+      color: red;
+      margin-top: 0;
+    }
+
+    .flip-card-back p, .flip-card-back ul {
+      color: #333;
+    }
+
+    .flip-card-back ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .flip-card {
+        width: 90%;
+        height: 250px;
+      }
+
+      .flip-card.expanded {
+        height: 400px;
+      }
+    }
+
+    /* Footer Styling */
+    footer {
+      background-color:orangered;
+      color: white;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+{% include "navbar.html" %}
+
+
+  <main>
+    <h1><b>Cancer Information</b></h1>
+
+    <div class="container1">
+    <!-- Cervical Cancer Card -->
+    <div class="flip-card" onclick="toggleFlip(this)">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <h2>Cervical Cancer</h2>
+          <p>Click to learn more</p>
+        </div>
+        <div class="flip-card-back">
+          <h3>Description:</h3>
+          <p>Cervical cancer occurs in the cells of the cervix — the lower part of the uterus that connects to the vagina. It's often caused by various strains of the human papillomavirus (HPV).</p>
+          <h3>Symptoms:</h3>
+          <ul>
+            <li>Abnormal vaginal bleeding</li>
+            <li>Pelvic pain</li>
+            <li>Pain during intercourse</li>
+            <li>Unusual vaginal discharge</li>
+          </ul>
+          <h3>Prevention:</h3>
+          <ul>
+            <li>HPV vaccination</li>
+            <li>Regular Pap smears</li>
+            <li>Safe sex practices</li>
+            <li>Smoking cessation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breast Cancer Card -->
+    <div class="flip-card" onclick="toggleFlip(this)">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <h2>Breast Cancer</h2>
+          <p>Click to learn more</p>
+        </div>
+        <div class="flip-card-back">
+          <h3>Description:</h3>
+          <p>Breast cancer is a disease in which cells in the breast grow out of control. It can occur in both men and women, though it's far more common in women.</p>
+          <h3>Symptoms:</h3>
+          <ul>
+            <li>Lump in the breast or underarm</li>
+            <li>Change in breast shape or size</li>
+            <li>Nipple discharge</li>
+            <li>Dimpling of breast skin</li>
+          </ul>
+          <h3>Prevention:</h3>
+          <ul>
+            <li>Regular screening and mammograms</li>
+            <li>Healthy diet and physical activity</li>
+            <li>Limiting alcohol</li>
+            <li>Knowing family history</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skin Cancer Card -->
+    <div class="flip-card" onclick="toggleFlip(this)">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <h2>Skin Cancer</h2>
+          <p>Click to learn more</p>
+        </div>
+        <div class="flip-card-back">
+          <h3>Description:</h3>
+          <p>Skin cancer is the abnormal growth of skin cells, often developing on skin exposed to the sun. The most common types are basal cell carcinoma, squamous cell carcinoma, and melanoma.</p>
+          <h3>Symptoms:</h3>
+          <ul>
+            <li>New mole or growth</li>
+            <li>Changes in existing moles</li>
+            <li>Sores that don't heal</li>
+            <li>Itching or bleeding lesions</li>
+          </ul>
+          <h3>Prevention:</h3>
+          <ul>
+            <li>Use sunscreen regularly</li>
+            <li>Wear protective clothing</li>
+            <li>Avoid tanning beds</li>
+            <li>Check skin regularly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-orange-700 text-white py-3 mt-3 text-center">
+    <p> Developed by Karishma, Divya and Shravani</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FNq+E5j0D6jC+gxRA9vb1N3WB1F8xzGja4hEMWZRO2xMm9u7HSmAjJ3hlsF0hPH5"
+    crossorigin="anonymous"></script>
+
+  <script>
+    function toggleFlip(card) {
+      card.classList.toggle('flipped');
+      card.classList.toggle('expanded');
+    }
+  </script>
+
+</body>
+</html>
